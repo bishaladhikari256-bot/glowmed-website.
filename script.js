@@ -38,7 +38,7 @@ function render(){
 }
 function update(){
   const keys=Object.keys(cart),s=sub(),f=fee();
-  $('cartCount').textContent=$('pdpCount').textContent=count();
+  [$('cartCount'),$('pdpCount')].forEach(e=>{if(e)e.textContent=count()});
   $('cartItems').innerHTML=keys.length?keys.map(k=>{const p=products[k];return `<div class="ci"><div class="ci-art" style="background:${tone[p[3]][0]}">${p[4]}</div><div class="ci-info"><b>${p[0]} Mask</b>${money(p[5])}<div class="qty"><button data-a="dec" data-i="${k}" aria-label="Decrease quantity">−</button><span>${cart[k]}</span><button data-a="inc" data-i="${k}" aria-label="Increase quantity">+</button><button class="rm" data-a="rm" data-i="${k}">Remove</button></div></div><b>${money(p[5]*cart[k])}</b></div>`}).join(''):'<p class="empty">Your cart is empty.<br>Add a mask to get started.</p>';
   $('subA').textContent=money(s);$('toCheckout').disabled=!keys.length;
   $('sum').innerHTML=keys.map(k=>`<div class="row"><span>${cart[k]} × ${products[k][0]} Mask</span><span>${money(products[k][5]*cart[k])}</span></div>`).join('')+`<div class="row"><span>Subtotal</span><span>${money(s)}</span></div><div class="row"><span>Delivery</span><span>${f?money(f):'Free'}</span></div><div class="row total"><span>Total</span><span>${money(s+f)}</span></div>`;
@@ -88,8 +88,8 @@ const cats=[['all','All masks','🛍️','#FDDDC9'],['hydration','Hydration','�
 $('cats').innerHTML=cats.map(c=>`<button class="cat" data-f="${c[0]}" style="background:${c[3]}"><span>${c[2]}</span><b>${c[1]}</b></button>`).join('');
 $('featured').innerHTML=[0,2,4,5].map(i=>`<article class="product">${card(products[i],i)}</article>`).join('');
 function setFilter(f,term){active=f;q=term||'';$('q').value=q;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===f));render();$('shop').scrollIntoView({behavior:'smooth'})}
-function mosaic(){const s=$('ingQ').value.trim().toLowerCase();$('mosaic').innerHTML=products.filter(p=>p[0].toLowerCase().includes(s)).map(p=>`<button class="mtile" data-n="${p[0]}" style="background:${tone[p[3]][0]}"><span>${p[4]}</span>${p[0]}<em class="pl">▶ 5s</em></button>`).join('')||'<p class="notice">No ingredient found.</p>'}
-document.addEventListener('click',e=>{const c=e.target.closest('.cat'),m=e.target.closest('.mtile');if(c)setFilter(c.dataset.f);if(m)openIng(m.dataset.n)});
+function mosaic(){const s=$('ingQ').value.trim().toLowerCase();$('mosaic').innerHTML=products.filter(p=>p[0].toLowerCase().includes(s)).map(p=>`<button class="mtile" data-n="${p[0]}" style="background:${tone[p[3]][0]}"><span>${p[4]}</span>${p[0]}<em class="pl">View page ›</em></button>`).join('')||'<p class="notice">No ingredient found.</p>'}
+document.addEventListener('click',e=>{const c=e.target.closest('.cat'),m=e.target.closest('.mtile');if(c)setFilter(c.dataset.f);if(m)location.hash='product-'+slug(m.dataset.n)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});$('ingQ').addEventListener('input',mosaic);mosaic();
 
 // Ingredient videos: plays videos/<ingredient-name>.mp4 (5s clip). If the file is missing, a 5-second animated loop plays instead.

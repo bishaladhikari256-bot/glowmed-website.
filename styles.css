@@ -78,3 +78,14 @@ body.cart-open{overflow:hidden}body.cart-open .overlay{opacity:1;pointer-events:
 .pdp-video{max-width:560px;aspect-ratio:4/3;border-radius:22px;overflow:hidden}.pdp-video video{width:100%;height:100%;object-fit:cover;display:block}
 a.product-art{color:inherit}.product h3 a:hover{color:#8e6fc9}
 @media(max-width:800px){.pdp-top,.pdp-grid{grid-template-columns:1fr}.pdp-img{min-height:340px}.sachet.big{transform:scale(1.5) rotate(-4deg)}}
+.pdp-img img{object-fit:contain;padding:18px}
+
+/* v6: Garnier-style sections with real packs */
+.fan{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}.fan img{width:185px;margin:0 -30px;filter:drop-shadow(0 18px 24px #4b3a6b44)}
+.fan img:nth-child(1){transform:rotate(-9deg) translateY(16px)}.fan img:nth-child(2){transform:scale(1.12);z-index:1}.fan img:nth-child(3){transform:rotate(9deg) translateY(16px)}
+.bar{background:#8e6fc9;color:#fff;text-align:center;padding:18px 14px;border-radius:12px;font-size:clamp(20px,3.4vw,34px)!important;letter-spacing:-.02em!important;text-transform:uppercase;margin:0 0 20px!important}.bar.plum{background:#4b3f8f}
+.cat{background:#fff!important;border:1px solid var(--line);align-items:center;text-align:center;padding:18px 10px}.cat .ci2{font-style:normal;font-size:13px;line-height:1.35;font-weight:700;min-height:54px}.cat img{width:100%;max-width:140px;margin:4px 0;filter:drop-shadow(0 10px 14px #4b3a6b33)}.cat b{color:#8e6fc9}
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}.steps4>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 16px}.steps4 span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#efe7fb;font-size:30px;margin:0 auto 12px}.steps4 p{font-size:13px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+.product-art{height:320px}.product-art img{height:100%;width:auto;max-width:100%;object-fit:contain;padding:14px;position:relative;z-index:1}
+@media(max-width:800px){.steps4{grid-template-columns:repeat(2,1fr)}.fan img{width:125px;margin:0 -22px}.product-art{height:250px}}
+@media(max-width:480px){.product-art{height:210px}}

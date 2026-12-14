@@ -1,0 +1,107 @@
+/* GlowMed — Garnier-style theme: fresh green + lime on white.
+   Loaded after styles.css, so it only overrides colours/finish.
+   To go back to the old look, remove the <link> to this file in index.html. */
+:root{
+  --g:#0a8f3c;        /* main Garnier-style green */
+  --gd:#066b2c;       /* deep green */
+  --gl:#e6f5ea;       /* light green tint */
+  --lime:#c6e03a;     /* fresh lime accent */
+  --ink:#10301c;
+  --cream:#ffffff;
+  --yellow:#e3f4c8;
+  --pink:#d6efc4;
+  --peach:#e3f4c8;
+  --sage:#e6f5ea;
+  --muted:#5b6f61;
+  --line:#dbe8dc;
+}
+::selection{background:var(--lime);color:var(--ink)}
+body{background:#fff;color:var(--ink)}
+
+/* top bar + navigation */
+.announcement{background:var(--gd);color:#fff;font-weight:700}
+.nav{background:#fff;border-bottom:3px solid var(--g)}
+.logo{color:var(--gd)}
+.logo span{color:var(--g)}
+.navlinks a{font-weight:750}
+.navlinks a:hover{color:var(--g)}
+.navcta,.btn{background:var(--g);color:#fff;transition:background .2s,transform .2s}
+.navcta:hover,.btn:hover{background:var(--gd);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--gd);border:2px solid var(--g)}
+.btn.secondary:hover{background:var(--gl);color:var(--gd)}
+.cartbtn{border:2px solid var(--g);color:var(--gd)}
+.cartbtn b{background:var(--g)}
+
+/* hero */
+.eyebrow{color:var(--g)}
+.hero h1{color:var(--ink);font-weight:900}
+.hero h1 em{color:var(--g)}
+.hero-art{background:linear-gradient(145deg,#e9f7c9,#bfe6c5)}
+.sun{background:#d9ee8a}
+.blob{background:#9fd8ae}
+.floating{color:var(--gd)}
+.f2{background:var(--lime)}
+.ticker{background:var(--lime);color:var(--gd)}
+
+/* section banners (Garnier-style bold green bars) */
+.bar{background:var(--g);color:#fff}
+.bar.plum{background:var(--gd)}
+.cat{border:1px solid var(--line)}
+.cat:hover{border-color:var(--g);box-shadow:0 10px 24px #0a8f3c22}
+.cat b{color:var(--g)}
+.cat img{filter:drop-shadow(0 10px 14px #0a5a2a33)}
+
+/* shop + product cards */
+.filter{border:1px solid var(--line);color:var(--ink)}
+.filter:hover{border-color:var(--g)}
+.filter.active{background:var(--g);border-color:var(--g);color:#fff}
+.product{border:1px solid var(--line)}
+.product:hover{box-shadow:0 14px 35px #0a8f3c22;border-color:#b9dcc2}
+.product-art,.pdp-img{background:linear-gradient(180deg,#f6fbef,#e3f2d6)!important}
+.product-meta,.ask,.pl{color:var(--g)}
+.product h3 a:hover{color:var(--g)}
+.price{color:var(--gd)}
+.mini{background:var(--g);transition:background .2s}
+.mini:hover{background:var(--gd)}
+.tag{background:var(--gl);color:var(--gd)}
+
+/* ingredients band */
+.ingredient-band{background:#eaf6df}
+.ingredient-inner p{color:#3f5c48}
+.mtile{background:#fff!important;border:1px solid var(--line)}
+.mtile:hover{border-color:var(--g)}
+.ingredient-chip{background:#fff}
+
+/* steps, about, faq */
+.steps4 span{background:var(--gl)}
+.step .num{color:var(--g)}
+.faq summary:hover{color:var(--g)}
+
+/* contact + footer */
+.contact{background:var(--gl)}
+.contact p{color:#3f5c48}
+#inquiryType,#inquiryMessage{border-color:#c5dcc9!important}
+.inquiry-box select:focus,.inquiry-box textarea:focus,.in:focus{outline:2px solid var(--g)}
+.footer{background:var(--gd)}
+.footer p{color:#cfe6d5}
+.copyright{color:#a9cdb3}
+
+/* cart drawer + checkout */
+.drawer{background:#fff}
+.x{background:var(--gl)}
+.ci-art{background:var(--gl)!important}
+.qty button{border:1px solid #bfdcc6}
+.in,.pay{border:1px solid #c5dcc9}
+.sum{background:var(--gl)}
+.tick{background:var(--gl);color:var(--gd)}
+
+/* product page */
+.pdp{background:#fff}
+.pdp-bar{background:#fff;border-bottom:3px solid var(--g)}
+.spec{color:var(--gd)}
+.pdp-price{color:var(--gd)}
+.pdp-card{border:1px solid var(--line)}
+
+/* ingredient video popup */
+.modal{background:#10301c99}
+.m-card{background:#fff}

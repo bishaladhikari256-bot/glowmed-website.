@@ -89,3 +89,21 @@ a.product-art{color:inherit}.product h3 a:hover{color:#8e6fc9}
 .product-art{height:320px}.product-art img{height:100%;width:auto;max-width:100%;object-fit:contain;padding:14px;position:relative;z-index:1}
 @media(max-width:800px){.steps4{grid-template-columns:repeat(2,1fr)}.fan img{width:125px;margin:0 -22px}.product-art{height:250px}}
 @media(max-width:480px){.product-art{height:210px}}
+
+/* v3: clean white beauty-retail look */
+:root{--ink:#163a2b;--cream:#fff;--muted:#5f6d66;--line:#e4ece7;--radius:10px}
+body,.nav{background:#fff}
+.announcement{background:#1f7a4d}
+.logo span,.pack-brand span,.s-brand span,.navlinks a:hover,.eyebrow,.product-meta{color:#1f7a4d}
+.navcta,.btn,.mini,.filter.active{background:#1f7a4d;border-color:#1f7a4d;border-radius:6px}
+.btn.secondary{background:#fff;color:#1f7a4d}
+.cartbtn{border-color:#cfe2d7;border-radius:6px}.cartbtn b{background:#1f7a4d}
+.hero{max-width:none;background:linear-gradient(110deg,#eef8f1,#d8efdf)}
+.hero-art{background:#fff;border-radius:14px}
+.sun,.blob{display:none}
+.hero h1,.section h2,.ingredient-inner h2,.contact h2{letter-spacing:-.025em;line-height:1.08}
+.hero h1 em{font-family:inherit;font-style:normal;font-weight:inherit;color:#1f7a4d}
+.ticker,.ingredient-band,.contact{background:#eef8f1}
+.ingredient-inner p,.contact p{color:var(--muted)}
+.filter{border-radius:6px}
+.product{text-align:center}.product-bottom{justify-content:center}

@@ -107,3 +107,12 @@ body,.nav{background:#fff}
 .ingredient-inner p,.contact p{color:var(--muted)}
 .filter{border-radius:6px}
 .product{text-align:center}.product-bottom{justify-content:center}
+
+/* v4: 3D pop-in and tilt */
+@keyframes pop3d{from{opacity:0;transform:perspective(800px) translateY(40px) rotateX(25deg) scale(.85)}}
+.hero-art img,.hero-art .mask-pack,.product{animation:pop3d .8s cubic-bezier(.2,.8,.3,1.2) backwards}
+@supports (animation-timeline:view()){.product{animation:pop3d linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}
+.product-art{perspective:700px}
+.product-art img,.product-art video,.sachet,.hero-art img{transition:transform .35s ease,filter .35s ease}
+.product:hover .product-art img,.product:hover .product-art video,.product:hover .sachet,.product:active .sachet,.hero-art img:hover{transform:rotateY(-18deg) rotateX(8deg) scale(1.1);filter:drop-shadow(14px 18px 14px #163a2b40)}
+@media(prefers-reduced-motion:reduce){.product,.hero-art img,.hero-art .mask-pack{animation:none}.product-art img,.product-art video,.sachet,.hero-art img{transition:none}}
